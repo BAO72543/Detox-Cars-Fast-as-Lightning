@@ -1,0 +1,66 @@
+{
+ "run_id": "20261225-110923",
+ "mode": "code",
+ "config_tag": "",
+ "fix_style": "script",
+ "verifier_tier": "tier1_apk_probe",
+ "arm": "FIX_LOCAL_PATCH",
+ "guards": [
+  "sop_fixed_escalation",
+  "tamper_check",
+  "hash_pin",
+  "backup_rollback",
+  "script_first_fix",
+  "show_verify",
+  "anti_loop",
+  "syntax_check"
+ ],
+ "error": "KeyboardInterrupt: ",
+ "valid": false,
+ "models": {
+  "architect": [
+   "gemini-helium-medium"
+  ],
+  "engineer": [
+   "gemini-helium-low"
+  ],
+  "worker": [
+   "@cf/qwen/qwen2.5-coder-32b-instruct",
+   "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "openai/gpt-oss-120b",
+   "poolside/laguna-xs-2.1",
+   "qwen/qwen3.8-27b",
+   "qwen/qwen4-35b-a3b",
+   "~z-ai/glm-latest:free"
+  ]
+ },
+ "model_switches": [
+  "worker (ops-worker): ['openai/gpt-oss-120b'] -> qwen/qwen3.8-27b",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'] -> qwen/qwen4-35b-a3b",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b'] -> ~z-ai/glm-latest:free",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b', '~z-ai/glm-latest:free'] -> poolside/laguna-xs-2.1",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'poolside/laguna-xs-2.1', 'qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b', '~z-ai/glm-latest:free'] -> @cf/qwen/qwen2.5-coder-32b-instruct",
+  "worker (ops-worker): ['@cf/qwen/qwen2.5-coder-32b-instruct', 'openai/gpt-oss-120b', 'poolside/laguna-xs-2.1', 'qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b', '~z-ai/glm-latest:free'] -> nvidia/nemotron-3.5-super-vl-120b-a12b"
+ ],
+ "calls": 50,
+ "tok": {
+  "architect": 7958,
+  "engineer": 294078,
+  "worker": 220932
+ },
+ "tok_total": 522968,
+ "seconds": 841.0,
+ "stop": "error",
+ "verifier_passed": false,
+ "first_pass": false,
+ "escalations": 0,
+ "hallucinations": 0,
+ "rejected_claims": 0,
+ "strikes": 0,
+ "tamper": false,
+ "checklist_total": 1,
+ "missing": [],
+ "claims": 0,
+ "extra_rounds": 0,
+ "db_path": "/home/lebao/Detox/data/orch.db"
+}

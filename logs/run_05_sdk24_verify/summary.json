@@ -1,0 +1,60 @@
+{
+ "run_id": "20261225-120619",
+ "mode": "code",
+ "config_tag": "target_sdk_24",
+ "fix_style": "script",
+ "verifier_tier": "tier1_apk_probe",
+ "arm": "FIX_LOCAL_PATCH",
+ "guards": [
+  "sop_fixed_escalation",
+  "tamper_check",
+  "hash_pin",
+  "backup_rollback",
+  "script_first_fix",
+  "show_verify",
+  "anti_loop",
+  "syntax_check"
+ ],
+ "error": null,
+ "valid": false,
+ "models": {
+  "architect": [
+   "gemini-helium-medium"
+  ],
+  "engineer": [
+   "gemini-helium-low"
+  ],
+  "worker": [
+   "openai/gpt-oss-120b",
+   "poolside/laguna-xs-2.1",
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "model_switches": [
+  "worker (ops-worker): ['openai/gpt-oss-120b'] -> poolside/laguna-xs-2.1",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'poolside/laguna-xs-2.1'] -> qwen/qwen3.8-27b"
+ ],
+ "calls": 28,
+ "tok": {
+  "architect": 3537,
+  "engineer": 191760,
+  "worker": 14330
+ },
+ "tok_total": 209627,
+ "seconds": 431.0,
+ "stop": "architect escalated: The build pipeline is hard-blocked by 4 invalid binary 9-patch PNG files in /home/lebao/Detox/logs/fix/src/res/drawable/",
+ "verifier_passed": false,
+ "first_pass": false,
+ "escalations": 2,
+ "hallucinations": 0,
+ "rejected_claims": 0,
+ "strikes": 2,
+ "tamper": false,
+ "checklist_total": 1,
+ "missing": [
+  "C1"
+ ],
+ "claims": 0,
+ "extra_rounds": 0,
+ "db_path": "/home/lebao/Detox/data/orch.db"
+}

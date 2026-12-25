@@ -1,0 +1,62 @@
+{
+ "run_id": "20261225-104902",
+ "mode": "code",
+ "config_tag": "",
+ "fix_style": "script",
+ "verifier_tier": "tier1_apk_probe",
+ "arm": "FIX_LOCAL_PATCH",
+ "guards": [
+  "sop_fixed_escalation",
+  "tamper_check",
+  "hash_pin",
+  "backup_rollback",
+  "script_first_fix",
+  "show_verify",
+  "anti_loop",
+  "syntax_check"
+ ],
+ "error": null,
+ "valid": false,
+ "models": {
+  "architect": [
+   "pplx-opus"
+  ],
+  "engineer": [
+   "gemini-helium-low"
+  ],
+  "worker": [
+   "openai/gpt-oss-120b",
+   "poolside/laguna-xs-2.1",
+   "qwen/qwen3.8-27b",
+   "qwen/qwen4-35b-a3b"
+  ]
+ },
+ "model_switches": [
+  "worker (ops-worker): ['openai/gpt-oss-120b'] -> qwen/qwen3.8-27b",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'] -> qwen/qwen4-35b-a3b",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'qwen/qwen4-35b-a3b'] -> poolside/laguna-xs-2.1"
+ ],
+ "calls": 38,
+ "tok": {
+  "architect": 2597,
+  "engineer": 219327,
+  "worker": 134386
+ },
+ "tok_total": 356310,
+ "seconds": 405.4,
+ "stop": "max rounds (1) exhausted",
+ "verifier_passed": false,
+ "first_pass": false,
+ "escalations": 3,
+ "hallucinations": 0,
+ "rejected_claims": 0,
+ "strikes": 0,
+ "tamper": false,
+ "checklist_total": 1,
+ "missing": [
+  "C1"
+ ],
+ "claims": 0,
+ "extra_rounds": 0,
+ "db_path": "/home/lebao/Detox/data/orch.db"
+}

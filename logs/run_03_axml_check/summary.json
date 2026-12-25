@@ -1,0 +1,58 @@
+{
+ "run_id": "20261225-114411",
+ "mode": "code",
+ "config_tag": "target_sdk_24",
+ "fix_style": "script",
+ "verifier_tier": "tier1_apk_probe",
+ "arm": "FIX_LOCAL_PATCH",
+ "guards": [
+  "sop_fixed_escalation",
+  "tamper_check",
+  "hash_pin",
+  "backup_rollback",
+  "script_first_fix",
+  "show_verify",
+  "anti_loop",
+  "syntax_check"
+ ],
+ "error": null,
+ "valid": false,
+ "models": {
+  "architect": [
+   "gemini-helium-medium"
+  ],
+  "engineer": [
+   "gemini-helium-low"
+  ],
+  "worker": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "model_switches": [
+  "worker (ops-worker): ['openai/gpt-oss-120b'] -> qwen/qwen3.8-27b"
+ ],
+ "calls": 16,
+ "tok": {
+  "architect": 3836,
+  "engineer": 85996,
+  "worker": 10046
+ },
+ "tok_total": 99878,
+ "seconds": 286.6,
+ "stop": "architect escalated: Hard tooling/decode blocker. AndroidManifest.xml is compiled binary AXML (14512 bytes, magic 03 00 08 00, invalid UTF-8)",
+ "verifier_passed": false,
+ "first_pass": false,
+ "escalations": 2,
+ "hallucinations": 1,
+ "rejected_claims": 2,
+ "strikes": 1,
+ "tamper": false,
+ "checklist_total": 1,
+ "missing": [
+  "C1"
+ ],
+ "claims": 0,
+ "extra_rounds": 0,
+ "db_path": "/home/lebao/Detox/data/orch.db"
+}

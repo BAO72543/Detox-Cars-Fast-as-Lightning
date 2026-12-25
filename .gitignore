@@ -1,0 +1,6 @@
+*.jks
+*.keystore
+*.idsig
+*.tmp
+.DS_Store
+__pycache__/

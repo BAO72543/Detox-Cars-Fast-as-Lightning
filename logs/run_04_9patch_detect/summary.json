@@ -1,0 +1,62 @@
+{
+ "run_id": "20261225-115238",
+ "mode": "code",
+ "config_tag": "target_sdk_24",
+ "fix_style": "script",
+ "verifier_tier": "tier1_apk_probe",
+ "arm": "FIX_LOCAL_PATCH",
+ "guards": [
+  "sop_fixed_escalation",
+  "tamper_check",
+  "hash_pin",
+  "backup_rollback",
+  "script_first_fix",
+  "show_verify",
+  "anti_loop",
+  "syntax_check"
+ ],
+ "error": null,
+ "valid": false,
+ "models": {
+  "architect": [
+   "gemini-helium-medium"
+  ],
+  "engineer": [
+   "gemini-helium-low",
+   "pplx-kimi"
+  ],
+  "worker": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b",
+   "qwen/qwen4-35b-a3b"
+  ]
+ },
+ "model_switches": [
+  "worker (ops-worker): ['openai/gpt-oss-120b'] -> qwen/qwen3.8-27b",
+  "worker (ops-worker): ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'] -> qwen/qwen4-35b-a3b",
+  "engineer (main-builder): ['pplx-kimi'] -> gemini-helium-low"
+ ],
+ "calls": 22,
+ "tok": {
+  "architect": 3561,
+  "engineer": 63797,
+  "worker": 26120
+ },
+ "tok_total": 93478,
+ "seconds": 328.7,
+ "stop": "architect escalated: Both fixes sit outside allowed paths ['smali', 'AndroidManifest.xml'] and harness build fails unconditionally. (1) apkto",
+ "verifier_passed": false,
+ "first_pass": false,
+ "escalations": 2,
+ "hallucinations": 1,
+ "rejected_claims": 1,
+ "strikes": 2,
+ "tamper": false,
+ "checklist_total": 1,
+ "missing": [
+  "C1"
+ ],
+ "claims": 0,
+ "extra_rounds": 0,
+ "db_path": "/home/lebao/Detox/data/orch.db"
+}
